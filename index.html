@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#151811">
+  <meta name="description" content="读助：陪你读下去，也陪你想明白。">
+  <title>读助 · 阅读工作台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/reader.css?v=20261210-3">
+  <link rel="stylesheet" href="assets/reader-v3.css?v=20261212-audio2">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script type="module" src="assets/reader-v3.js?v=20261212-audio2"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="appbar">
+    <a class="brand" href="#library" aria-label="读助书架"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>读助</span></a>
+    <div class="app-context"><span id="context-title">你的书架</span><span class="context-slash">/</span><span id="context-detail">把阅读，带回眼前</span></div>
+    <div class="app-actions"><button class="icon-button" data-action="settings" aria-label="设置" title="设置">⚙</button><button class="profile-button" data-action="privacy" aria-label="隐私与数据">读</button></div>
+  </header>
+  <div class="app-shell">
+    <aside class="side-nav" aria-label="主导航">
+      <button class="nav-item is-active" data-view="library"><span class="nav-icon">▤</span><span>书架</span></button>
+      <button class="nav-item" data-view="reading"><span class="nav-icon">◷</span><span>最近阅读</span></button>
+      <div class="nav-separator"></div>
+      <p class="nav-caption">阅读工具</p>
+      <button class="nav-item" data-action="review"><span class="nav-icon">◇</span><span>读后回想</span></button>
+      <button class="nav-item" data-action="concepts"><span class="nav-icon">⌘</span><span>概念与论证</span></button>
+      <div class="side-bottom"><div class="local-status"><span class="local-dot"></span><span>仅此设备</span></div><button class="nav-item" data-action="privacy"><span class="nav-icon">⌑</span><span>隐私与数据</span></button></div>
+    </aside>
+
+    <main id="main" class="main-area">
+      <section id="library-view" class="view library-view" aria-labelledby="library-title">
+        <div class="library-intro">
+          <div><p class="eyebrow">你的阅读空间</p><h1 id="library-title">慢慢读，读到心里去。</h1><p class="intro-copy">书籍、进度与个人笔记都留在这台设备。</p></div>
+          <button class="primary-button" data-action="import"><span>＋</span> 添加书籍</button>
+          <input id="file-input" type="file" accept=".epub,application/epub+zip" hidden>
+        </div>
+        <section class="continue-card" aria-label="继续阅读">
+          <div class="continue-cover cover-paper"><span class="cover-kicker">阅读样章</span><span class="cover-title">在安静处<br>读完一页</span><span class="cover-author">读助 · 原型示例</span><span class="cover-stamp">读</span></div>
+          <div class="continue-info"><span class="status-pill"><i></i>读到一半</span><h2>在安静处读完一页</h2><p class="book-subtitle">阅读不是把目光钉在纸上，而是在走神之后，仍然愿意回来。</p><div class="continue-meta"><span>阅读样章</span><span>·</span><span>上次读到 第一章</span><span>·</span><span id="saved-progress-label">0%</span></div><div class="book-progress"><span id="library-progress"></span></div><button class="text-button" data-action="open-sample">继续阅读 <span>→</span></button></div>
+        </section>
+        <div class="section-heading"><div><p class="eyebrow">收进来的书</p><h2>书架 <span class="count" id="book-count">3 本</span></h2></div><div class="shelf-tools"><label class="search-field"><span aria-hidden="true">⌕</span><input id="shelf-search" type="search" placeholder="搜索书名或作者" aria-label="搜索书架"></label><button class="select-button" data-action="sort">最近添加⌄</button></div></div>
+        <div class="book-grid" id="book-grid">
+          <article class="book-card" data-title="在安静处读完一页" data-kind="sample"><button class="book-open" data-action="open-sample" aria-label="打开在安静处读完一页"><span class="mini-cover cover-paper"><b>在安静处<br>读完一页</b><small>读助 · 阅读样章</small></span><span class="book-card-info"><strong>在安静处读完一页</strong><small>读助 · 阅读样章</small><span class="mini-progress"><i style="width:34%"></i></span></span></button><button class="more-button" aria-label="更多书籍操作" data-action="book-menu">···</button></article>
+          <article class="book-card" data-title="局外人" data-kind="stranger"><button class="book-open" data-action="open-stranger"><span class="mini-cover cover-night"><b>局外人</b><small>阿尔贝·加缪</small></span><span class="book-card-info"><strong>局外人</strong><small>阿尔贝·加缪 · 样章</small><span class="mini-progress"><i style="width:12%"></i></span></span></button><button class="more-button" aria-label="更多书籍操作" data-action="book-menu">···</button></article>
+        </div>
+        <div class="empty-shelf" id="empty-shelf" hidden><p>没有找到这本书</p><button class="text-button" data-action="clear-search">清除搜索</button></div>
+          <div class="prototype-note"><span class="note-mark">i</span><span>EPUB 文件、阅读位置与个人笔记仅保存在本机浏览器。</span></div>
+      </section>
+
+      <section id="reader-view" class="view reader-view" hidden aria-label="阅读器">
+        <div class="reader-toolbar">
+          <div class="reader-book"><button class="back-library" data-action="library" aria-label="返回书架">←</button><div><strong id="reader-title">在安静处读完一页</strong><small id="reader-location">第一章 · 把注意力带回来</small></div></div>
+          <div class="reader-actions">
+            <button class="reader-tool" id="toc-toggle" data-action="toc" aria-pressed="false" aria-label="打开目录侧栏" title="目录"><span>☷</span><b>目录</b></button>
+            <button class="reader-tool" data-action="search" aria-label="搜索正文" title="搜索正文"><span>⌕</span><b>搜索</b></button>
+            <button class="reader-tool" data-action="bookmark" aria-label="添加书签" title="添加书签"><span id="bookmark-icon">♧</span><b>书签</b></button>
+            <button class="reader-tool" id="notes-toggle" data-action="notes" aria-pressed="false" aria-label="打开笔记侧栏" title="笔记"><span>▤</span><b>笔记</b><i id="note-count" class="count-badge" hidden>0</i></button>
+            <button class="reader-tool focus-tool" id="focus-toggle" aria-pressed="false" aria-label="开启简单专注"><span>◎</span><b>简单专注</b><i class="switch"></i></button>
+            <button class="reader-tool deep-tool" id="deep-toggle" aria-pressed="false" aria-label="打开深度辅助侧栏"><span>✳</span><b>深度辅助</b><i class="switch"></i></button>
+            <button class="reader-tool" id="settings-toggle" data-action="reader-settings" aria-pressed="false" aria-label="打开排版侧栏" title="排版设置"><span>文</span><b>排版</b></button>
+          </div>
+        </div>
+        <div class="reading-progress" aria-hidden="true"><span id="reader-progress-bar"></span></div>
+        <div class="reader-milestone" id="reader-milestone" hidden><span>本章已读到 <strong id="milestone-value">25%</strong></span><button data-action="dismiss-milestone" aria-label="关闭提示">×</button></div>
+        <div class="resume-toast" id="resume-toast" hidden><span id="resume-text">已回到上次阅读位置</span><button data-action="start-chapter">从本章开头</button><button data-action="dismiss-resume" aria-label="关闭提示">×</button></div>
+        <div class="reader-body" id="reader-body">
+          <aside class="reader-toc" id="reader-toc" aria-label="目录与书签" aria-hidden="true"><div class="panel-heading"><span>本书导航</span><button class="close-panel" data-action="close-toc" aria-label="收起目录">×</button></div><div class="toc-book-name" id="toc-book-name">在安静处读完一页</div><div class="toc-tabs"><button class="is-active" data-nav-tab="chapters">目录</button><button data-nav-tab="bookmarks">书签</button></div><div id="toc-chapters"><nav id="toc-list"></nav><div class="toc-bottom"><span id="toc-page-label">EPUB · 阅读器位置</span></div></div><div id="toc-bookmarks" hidden></div></aside>
+          <article class="reading-paper" id="reading-paper" tabindex="-1">
+            <div class="reading-dashboard" aria-label="阅读进度">
+              <div class="dashboard-primary"><span id="page-label">第 1 / 8 页</span><strong id="chapter-progress-label">本章 0%</strong></div>
+              <div class="chapter-meter"><span id="chapter-meter-fill"></span><i data-mark="25"></i><i data-mark="50"></i><i data-mark="75"></i></div>
+              <div class="dashboard-secondary"><span id="chapter-label">第 1 / 3 章</span><span id="book-progress-label">全书 0%</span><span class="save-state" id="save-state"><i></i>尚未保存</span></div>
+            </div>
+            <div class="paper-topline"><span id="format-label">阅读样章 · EPUB</span><span><button class="inline-bookmark" data-action="bookmark" aria-label="在此处添加书签">＋ 在此页添加书签</button></span></div>
+            <header class="chapter-heading"><p id="paper-kicker">阅读练习　/　第一章</p><h1 id="paper-title">在安静处读完一页</h1><p id="paper-dek">阅读不是把目光钉在纸上，而是在走神之后，仍然愿意回来。</p></header>
+            <div id="paper-content" class="prose" data-focus-granularity="paragraph">
+              <section id="part-1"><h2>把注意力带回来</h2>
+                <div class="focus-window"><p class="focus-unit">有时，一页书还没有读完，心已经走出去很远。你发现自己在看字，却没有听见它们的意思。于是回到段落开头，再读一次。</p><p class="focus-unit">这不一定是失败，也不说明你不适合读书。注意力本来就会移动，它更像一只暂时停在枝头的鸟。我们能做的，常常只是轻轻认出它飞走了，然后给它一个回来的地方。</p></div>
+                <div class="focus-window"><p class="focus-unit">读得慢的时候，文字会显得格外清楚。一个转折、一处停顿，甚至一句没有读懂的话，都可以成为停靠点。不必马上解决它，先允许自己在这里多待一会儿。</p><p class="focus-unit">当你读到这里，不妨想一想：最近一次走神之后，你是怎么回到手边的事情里的？</p></div>
+                <blockquote class="focus-unit">专注不是不走神，而是走神之后，知道如何回来。</blockquote>
+              </section>
+              <section id="part-2"><h2>不是每一刻都要专注</h2>
+                <div class="focus-window"><p class="focus-unit">我们常把专注想成一种持续不变的状态，仿佛读者只要足够努力，目光就不会离开书页。可真正的阅读并不总是这样整齐。有时读进去了，有时只是坐在书桌前，听见窗外一辆车慢慢驶过。</p><p class="focus-unit">如果每一次偏离都要被纠正，阅读就会变成另一项考核。轻一点的办法，是让眼前的段落保持清楚，让周围的文字稍微退后。</p></div>
+                <div class="focus-window"><p class="focus-unit">不需要提示音，也不需要催促，只要给视线留出一个安稳的位置。当下一段进入视野，焦点也应该自然地跟过去。</p><p class="focus-unit">它不替你决定读什么，更不会把你拉到页面的另一处。阅读的方向仍由你掌握，工具只负责让此刻少一些杂音。</p></div>
+              </section>
+              <section id="part-3"><h2>读到自己的速度</h2>
+                <div class="focus-window"><p class="focus-unit">有些书适合一口气读下去，有些书需要读一段，合上，再想一想。速度不是需要达成的指标。它更像你和一本书之间，慢慢摸索出来的步伐。</p><p class="focus-unit">如果一句话让你停住，就停一停。如果一个段落读过便放下，也不必急着把它变成笔记。有些理解是在之后的某个时刻，才悄悄长出来的。</p></div>
+                <div class="focus-window"><p class="focus-unit">读完一页，不一定要立刻记住什么。也许只是比刚才安静了一点，也许有一个词留在心里。这就已经是你和这本书之间，真实发生过的一小段时间。</p></div>
+              </section>
+              <p class="paper-end">读到这里，先停一下也可以。</p>
+            </div>
+            <footer class="paper-footer"><button data-action="prev-chapter">← 上一章</button><span id="page-count">第 1 / 8 页 · 第 1 / 3 章</span><button data-action="next-chapter">下一章 →</button></footer>
+          </article>
+          <aside class="reader-aside" id="reader-aside" aria-label="阅读工具侧栏" aria-hidden="true"><div class="aside-head"><span id="aside-heading">阅读工具</span><button class="close-panel" data-action="close-tools" aria-label="收起阅读工具">×</button></div><div class="aside-tabs"><button class="aside-tab is-active" data-tab="focus-panel">专注</button><button class="aside-tab" data-tab="deep-panel">深度辅助</button><button class="aside-tab" data-tab="notes-panel">笔记</button><button class="aside-tab" data-tab="settings-panel">排版</button></div>
+            <section id="focus-panel" class="aside-content"><div class="aside-section"><div class="aside-title"><h2>简单专注</h2><span class="mode-indicator" id="focus-indicator">关闭</span></div><p class="aside-description">让当前段落清晰一些，焦点跟随阅读位置移动。收起侧栏后仍会继续工作。</p><label class="control-label">焦点单位</label><div class="segmented" id="granularity-control"><button class="is-selected" data-granularity="paragraph">段落</button><button data-granularity="window">阅读窗口</button></div><p class="microcopy" id="granularity-copy">一个自然段作为一个焦点，滚动时不跳过中间段落。</p><label class="range-label" for="dim-range"><span>周围文字淡化</span><output id="dim-value">轻</output></label><input id="dim-range" type="range" min="0" max="3" value="1"><div class="range-ends"><span>不淡化</span><span>更柔和</span></div><div class="focus-audio-row"><div><strong>阅读环境声</strong><small>默认关闭 · 音量较轻</small><select id="ambient-sound" aria-label="选择阅读环境声"><option value="white">柔和白噪音 · 本机生成</option><option value="rain">雨声 · CC0</option><option value="brook">溪流声 · CC0</option><option value="brown-noise">低频噪音 · CC0</option></select></div><button type="button" class="audio-switch" id="ambient-toggle" role="switch" aria-checked="false" aria-label="播放柔和白噪音"><span></span><b>关闭</b></button></div><div class="focus-stepper"><button data-action="focus-prev" aria-label="上一个焦点段落">↑</button><span><kbd>Alt</kbd> + <kbd>↑</kbd><span> / </span><kbd>Alt</kbd> + <kbd>↓</kbd> 手动移动</span><button data-action="focus-next" aria-label="下一个焦点段落">↓</button></div></div><div class="aside-section location-section"><span class="aside-eyebrow">正在阅读</span><strong id="current-section">把注意力带回来</strong><span id="current-progress">本章 0%</span></div><div class="small-callout">焦点只改变显示权重，不隐藏或改写正文。</div></section>
+            <section id="deep-panel" class="aside-content" hidden><div id="deep-setup"><div class="aside-section"><div class="aside-title"><h2>笔记模式 · AI 划线</h2><span class="demo-tag">DeepSeek</span></div><p class="aside-description">只筛选少量关键句并分类，不生成摘要。先确认范围，正文原句不会被模型改写。</p><label class="control-label" for="genre-select">文本类型</label><select id="genre-select"><option value="theory">理论 / 非虚构</option><option value="novel">小说 / 文学</option></select><div class="genre-note" id="genre-note">关注中心命题、概念定义、推理步骤与证据。</div><label class="control-label">分析范围</label><div class="scope-options"><label><input type="radio" name="scope" value="selection" checked><span>选中的文字</span></label><label><input type="radio" name="scope" value="viewport"><span>当前阅读视口</span></label><label><input type="radio" name="scope" value="section"><span>当前小节</span></label><label><input type="radio" name="scope" value="chapter"><span>当前章节</span></label><label><input type="radio" name="scope" value="custom"><span>自定义章节范围</span></label></div><div id="custom-scope" hidden><label class="control-label" for="custom-range">小节 / 章节关键词</label><input id="custom-range" type="text" placeholder="如 2-5，分析当前章节第 2 至 5 段"></div><label class="control-label">标注密度</label><div class="segmented density-control"><button data-density="concise">更精简</button><button data-density="balanced" class="is-selected">适中</button><button data-density="detailed">更完整</button></div><div class="scope-summary" id="scope-summary">选择范围以查看字数与句数</div><button class="primary-button full-button" data-action="prepare-analysis">核对范围</button><p class="privacy-micro">分析前会再次确认。API Key 默认仅保留于当前会话；浏览器直连仅适合本地测试。</p></div></div><div id="deep-review" hidden></div><div id="deep-results" hidden></div></section>
+            <section id="notes-panel" class="aside-content" hidden><div class="aside-section"><div class="aside-title"><h2>笔记与书签</h2><span class="mode-indicator" id="notes-total">0 条</span></div><div id="inline-notes-list" class="note-list"></div></div></section>
+            <section id="settings-panel" class="aside-content" hidden><div class="aside-section"><div class="aside-title"><h2>阅读排版</h2><span class="demo-tag">本地</span></div><label class="control-label">正文字体</label><div class="segmented" id="font-control"><button class="is-selected" data-font="serif">宋体</button><button data-font="sans">黑体</button></div><label class="control-label">字号</label><div class="segmented" id="size-control"><button data-size="16">小</button><button data-size="18" class="is-selected">标准</button><button data-size="20">大</button></div><label class="control-label">行距</label><div class="segmented" id="leading-control"><button data-leading="1.85">紧凑</button><button data-leading="2.05" class="is-selected">标准</button><button data-leading="2.25">宽松</button></div><label class="control-label">页边距</label><div class="segmented" id="margin-control"><button data-margin="compact">窄</button><button data-margin="standard" class="is-selected">标准</button><button data-margin="wide">宽</button></div><label class="control-label" for="theme-select">阅读主题</label><select id="theme-select"><option value="dark">深色</option><option value="paper">暖纸</option><option value="light">浅色</option></select><div class="small-callout">排版偏好和阅读位置会自动保存在这台设备。</div></div><div class="aside-section provider-settings"><div class="aside-title"><h2>AI Provider</h2><span class="demo-tag">Responses</span></div><p class="aside-description">浏览器直连兼容 Responses 协议的 Provider。API Key 会暴露在本机浏览器环境，仅建议用于本地测试。</p><label class="control-label" for="provider-url">Base URL</label><input id="provider-url" type="url" placeholder="https://api.example.com"><label class="control-label" for="provider-model">模型</label><input id="provider-model" type="text" value="deepseek-flash"><label class="control-label" for="provider-key">API Key</label><input id="provider-key" type="password" autocomplete="off" placeholder="仅本次使用"><label class="check-row"><input id="provider-remember" type="checkbox">在此浏览器保存 Key（有风险）</label><label class="check-row"><input id="provider-enabled" type="checkbox">启用 Provider</label><div class="deep-actions"><button class="secondary-button" data-action="provider-save">保存配置</button><button class="secondary-button" data-action="provider-clear">清除</button></div><p id="provider-status" class="microcopy">尚未配置</p></div></section>
+          </aside>
+        </div>
+        <div class="selection-popover" id="selection-popover" hidden><span class="selection-label">选中文字</span><button data-action="selection-note">做笔记</button><button data-action="selection-ask">问一问</button><button data-action="selection-highlight">标记</button><button data-action="selection-analyze">AI 划线</button></div>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="overlay" id="overlay" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><button class="dialog-close" data-action="close-dialog" aria-label="关闭">×</button><div id="dialog-content"></div></section></div>
+  <aside class="drawer" id="drawer" aria-label="阅读面板" aria-hidden="true"><div class="drawer-head"><div><p class="eyebrow" id="drawer-kicker">阅读工具</p><h2 id="drawer-title">目录</h2></div><button class="dialog-close" data-action="close-drawer" aria-label="关闭面板">×</button></div><div class="drawer-body" id="drawer-body"></div></aside>
+  <div class="drawer-scrim" id="drawer-scrim" hidden></div>
+</body>
+</html>
